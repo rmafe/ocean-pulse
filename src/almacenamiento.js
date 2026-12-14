@@ -9,8 +9,6 @@ export const guardarConfiguracion = (configuracion) => {
 
 export const recuperarConfiguracion = () => {
     const configuracion = localStorage.getItem(clave)
-
     if (!configuracion) return null
-
     return JSON.parse(configuracion)
 }

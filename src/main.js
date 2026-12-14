@@ -238,7 +238,7 @@ const vibrar = async () => {
     }
 }
 
-// Guardar los valores actuales
+// Guarda los valores actuales
 const guardar = () => {
     try {
         guardarConfiguracion({

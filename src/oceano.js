@@ -27,7 +27,7 @@ export const crearOceano = (contenedor, estado, alTocarAgua) => {
                 })
             }
 
-            // Detectar pulsaciones sobre el lienzo
+            // Detecta pulsaciones sobre el lienzo
             lienzo.elt.addEventListener('pointerdown', evento => {
                 const rectangulo = lienzo.elt.getBoundingClientRect()
 
@@ -168,7 +168,7 @@ export const crearOceano = (contenedor, estado, alTocarAgua) => {
             }
         }
 
-        // Crear una onda al pulsar sobre el agua
+        // Crea una onda al pulsar sobre el agua
         const crearOnda = (x, y) => {
             const superficie = Math.min(
                 ...estado.escenario.olas.map(
@@ -178,7 +178,7 @@ export const crearOceano = (contenedor, estado, alTocarAgua) => {
 
             console.log('Posición:', y, 'Superficie:', superficie)
 
-            // No generar ondas si se pulsa sobre el cielo
+            // No genera ondas si se pulsa sobre el cielo
             if (y < superficie) {
                 console.log('Pulsación fuera del agua')
                 return
@@ -191,7 +191,6 @@ export const crearOceano = (contenedor, estado, alTocarAgua) => {
                 transparencia: 255
             })
 
-            console.log('Onda creada:', ondas)
 
             if (typeof alTocarAgua === 'function') {
                 alTocarAgua()
@@ -209,7 +208,7 @@ export const crearOceano = (contenedor, estado, alTocarAgua) => {
                 onda.radio += 65 * incremento
                 onda.transparencia -= 110 * incremento
 
-                // Dibujar tres ondas que se van expandiendo
+                // dibuja las ondas que se van expandiendo
                 for (let i = 0; i < 3; i++) {
                     const radio = onda.radio - i * 14
 
@@ -231,7 +230,7 @@ export const crearOceano = (contenedor, estado, alTocarAgua) => {
                 }
             }
 
-            // Eliminar las ondas cuando desaparecen
+            // Elimina las ondas cuando desaparecen
             ondas = ondas.filter(
                 onda => onda.transparencia > 0
             )

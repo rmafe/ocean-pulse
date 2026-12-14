@@ -1,0 +1,307 @@
+:root {
+    font-family: system-ui, -apple-system, sans-serif;
+    color: #e6eff5;
+    background: #081b2c;
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+
+    --color-fondo: #081b2c;
+    --color-superficie: #102b3e;
+    --color-borde: #244254;
+    --color-acento: #82d5dd;
+    --color-secundario: #8ca9ba;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100dvh;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Contenedor principal */
+
+.aplicacion-oceano {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 24px 18px;
+}
+
+/* Cabecera */
+
+.cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.cabecera__subtitulo {
+    color: var(--color-secundario);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.cabecera h1 {
+    margin: 5px 0 0;
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: -1px;
+}
+
+.cabecera__simbolo {
+    color: var(--color-acento);
+    font-size: 48px;
+    line-height: 1;
+}
+
+/* Animación del mar */
+
+.vista-oceano {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid var(--color-borde);
+}
+
+#lienzo-oceano {
+    width: 100%;
+    height: clamp(240px, 42dvh, 400px);
+}
+
+#lienzo-oceano canvas {
+    display: block;
+}
+
+.vista-oceano__etiqueta {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 7px 12px;
+    border-radius: 20px;
+
+    font-size: 12px;
+    background: #081b2c99;
+    backdrop-filter: blur(8px);
+
+    pointer-events: none;
+}
+
+.indicador-estado {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-acento);
+}
+
+/* Selección de ambientes */
+
+.escenarios {
+    margin-top: 24px;
+}
+
+h2 {
+    margin: 0 0 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #c4d6e0;
+}
+
+.escenarios__opciones {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.boton-escenario {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    padding: 12px 4px;
+
+    border: 1px solid var(--color-borde);
+    border-radius: 12px;
+
+    background: var(--color-superficie);
+    color: var(--color-secundario);
+    font-size: 11px;
+
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.boton-escenario span {
+    font-size: 27px;
+    line-height: 1.2;
+}
+
+.boton-escenario.activo {
+    background: #194556;
+    border-color: var(--color-acento);
+    color: var(--color-acento);
+}
+
+/* Controles de las olas */
+
+.controles {
+    margin-top: 22px;
+    padding: 18px;
+
+    background: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: 16px;
+}
+
+.controles h2 {
+    margin-bottom: 22px;
+}
+
+.control + .control {
+    margin-top: 24px;
+}
+
+.control__cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.control__cabecera output {
+    color: var(--color-acento);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.control input[type="range"] {
+    width: 100%;
+    margin: 0;
+    accent-color: var(--color-acento);
+    cursor: pointer;
+}
+
+.control__limites {
+    display: flex;
+    justify-content: space-between;
+
+    margin-top: 5px;
+    color: var(--color-secundario);
+    font-size: 10px;
+}
+
+/* Pie de la aplicación */
+
+.pie-aplicacion {
+    margin-top: 22px;
+    padding-bottom: 12px;
+
+    text-align: center;
+    color: var(--color-secundario);
+    font-size: 12px;
+    font-style: italic;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--color-acento);
+    outline-offset: 3px;
+}
+#lienzo-oceano canvas {
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.vista-oceano__ayuda {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+
+    text-align: center;
+    font-size: 11px;
+    color: #ffffff99;
+
+    pointer-events: none;
+    user-select: none;
+}
+/* Almacenamiento de la configuración */
+
+.configuracion {
+    margin-top: 22px;
+    padding: 18px;
+
+    background: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: 16px;
+}
+
+.configuracion__descripcion {
+    margin: 0 0 16px;
+    color: var(--color-secundario);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.configuracion__acciones {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.boton-configuracion {
+    padding: 12px;
+    border: 1px solid var(--color-borde);
+    border-radius: 10px;
+
+    background: #194556;
+    color: var(--color-acento);
+    font-size: 13px;
+}
+
+.boton-configuracion:hover {
+    border-color: var(--color-acento);
+}
+
+.boton-configuracion:active {
+    background: #24566a;
+}
+
+.configuracion__mensaje {
+    min-height: 16px;
+    margin: 12px 0 0;
+
+    font-size: 11px;
+    color: var(--color-acento);
+    text-align: center;
+}
+@media (min-width: 768px) {
+    .aplicacion-oceano {
+        padding-top: 40px;
+    }
+}

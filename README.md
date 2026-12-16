@@ -1,5 +1,8 @@
 # Ocean Pulse — El pulso del mar
 
+<img width="515" height="1077" alt="total app" src="https://github.com/user-attachments/assets/3c9bf325-71c5-4959-bc40-47a8d5307491" />
+
+
 Ocean Pulse es una aplicación móvil interactiva desarrollada para la primera práctica de la asignatura Desarrollo de Aplicaciones Interactivas del grado de la UOC.
 
 La aplicación representa el movimiento del mar mediante una animación generativa que permite al usuario modificar las características del oleaje y experimentar con diferentes ambientes.
